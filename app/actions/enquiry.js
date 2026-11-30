@@ -1,21 +1,14 @@
 'use server';
 
-import crypto from 'node:crypto';
-import { headers } from 'next/headers';
-import { getPrisma } from '@/lib/prisma';
 import { enquirySchema, sendEnquiryAlert } from '@/lib/enquiries';
+import { sendToEnquiro } from '@/lib/enquiro';
 
-const MAX_PER_WINDOW = 3;
-const WINDOW_MINUTES = 10;
 const MIN_FILL_SECONDS = 3;
 
-function hashIp(ip) {
-    const salt = process.env.ADMIN_SESSION_SECRET || 'enquiry-salt';
-    return crypto.createHash('sha256').update(`${salt}:${ip}`).digest('hex').slice(0, 32);
-}
-
 /**
- * Handles the public enquiry form (used with React's useActionState).
+ * Handles the public enquiry form (used with React's useActionState): checks it, then sends it to Enquiro,
+ * where enquiries are managed (nothing is stored on this site). Enquiro keeps one lead per person when the same
+ * person sends again within a short time, and limits how often the key may be used.
  * Returns { ok: true } on success, or { ok: false, errors, message, values } to show in the form.
  */
 export async function submitEnquiry(_previousState, formData) {
@@ -39,27 +32,18 @@ export async function submitEnquiry(_previousState, formData) {
         return { ok: false, errors, message: 'Please check the highlighted fields.', values };
     }
 
-    const requestHeaders = await headers();
-    const ip = (requestHeaders.get('x-forwarded-for') ?? '').split(',')[0].trim() || requestHeaders.get('x-real-ip') || 'unknown';
-    const ipHash = hashIp(ip);
-    const userAgent = (requestHeaders.get('user-agent') ?? '').slice(0, 300);
-
-    try {
-        const prisma = getPrisma();
-        const recent = await prisma.enquiry.count({
-            where: { ipHash, createdAt: { gte: new Date(Date.now() - WINDOW_MINUTES * 60 * 1000) } },
-        });
-        if (recent >= MAX_PER_WINDOW) {
-            return { ok: false, message: 'You have sent several enquiries in the last few minutes. Please wait a little, or email me directly.', values };
-        }
-
-        const enquiry = await prisma.enquiry.create({
-            data: { ...parsed.data, ipHash, userAgent },
-        });
-        await sendEnquiryAlert(enquiry);
-        return { ok: true };
-    } catch (error) {
-        console.error('Saving enquiry failed', error);
+    const enquiry = parsed.data;
+    const sent = await sendToEnquiro({
+        name: enquiry.name,
+        phone: enquiry.phone,
+        ...(enquiry.email && { email: enquiry.email }),
+        fields: { ...(enquiry.topic && { interest: enquiry.topic }), ...(enquiry.message && { message: enquiry.message }) },
+        utm: { source: 'portfolio', ...(enquiry.sourcePage && { page: enquiry.sourcePage }) },
+    });
+    if (!sent.ok) {
+        if (sent.status === 429) return { ok: false, message: 'You have sent several enquiries in the last few minutes. Please wait a little, or email me directly.', values };
         return { ok: false, message: 'Sorry, something went wrong on my side. Please email me at vnikhil3101@gmail.com.', values };
     }
+    await sendEnquiryAlert(enquiry);   // optional email copy; never blocks the enquiry
+    return { ok: true };
 }
