@@ -9,6 +9,13 @@ const nextConfig = {
             },
         ],
     },
+    // Enquiries are managed in Enquiro now; the old admin panel's links go there.
+    async redirects() {
+        return [
+            { source: '/admin', destination: 'https://enquiro.qusere.in/login.php', permanent: false },
+            { source: '/admin/:path*', destination: 'https://enquiro.qusere.in/login.php', permanent: false },
+        ];
+    },
 }
 
 export default nextConfig
