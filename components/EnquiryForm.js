@@ -26,28 +26,53 @@ const Field = ({ label, name, optional, error, children }) => (
     </div>
 );
 
-function EnquiryFields({ topic, startedAt, onDone, submitLabel }) {
+const CONTACT_EMAIL = 'vnikhil3101@gmail.com';
+
+function EnquiryFields({ topic, startedAt, onDone, submitLabel, title, description, titleId }) {
     const pathname = usePathname();
     const [state, formAction, pending] = useActionState(submitEnquiry, null);
 
     if (state?.ok) {
+        const firstName = state.name?.split(/\s+/)[0];
         return (
-            <div role='status' className='py-6 text-center'>
-                <div className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500'>
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            <div role='status' className='pb-2 pt-4 text-center'>
+                <div className='mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500'>
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                 </div>
-                <p className='mb-2 text-xl font-bold text-gray-800 dark:text-gray-200'>Thank you, your enquiry is sent.</p>
-                <p className='mb-6 text-base text-gray-600 dark:text-gray-400'>I&apos;ll get back to you soon.</p>
-                <button type='button' onClick={onDone} className='rounded-lg border border-sky-500 px-6 py-2.5 text-sm font-semibold text-sky-500 hover:bg-sky-500/10'>Close</button>
+                <h2 id={titleId} className='mb-2 text-2xl font-bold text-gray-800 dark:text-gray-200'>
+                    {firstName ? `Thanks, ${firstName}!` : 'Thank you!'}
+                </h2>
+                <p className='mx-auto mb-7 max-w-sm text-base text-gray-600 dark:text-gray-400'>
+                    Your enquiry is sent. I&apos;ll get back to you soon on the number you shared.
+                </p>
+                <button type='button' autoFocus onClick={onDone} className='w-full rounded-lg bg-sky-500 px-6 py-3.5 text-sm font-semibold text-white hover:bg-sky-600 sm:w-auto sm:min-w-40'>Done</button>
             </div>
         );
     }
 
     const errors = state?.errors ?? {};
     const values = state?.values ?? {};
+    const failed = state?.failed;
     const errorProps = name => (errors[name] ? { 'aria-invalid': true, 'aria-describedby': `enquiry-${name}-error` } : {});
 
     return (
+        <>
+        <h2 id={titleId} className='mb-1 pr-10 text-2xl font-bold text-gray-800 dark:text-gray-200'>{title}</h2>
+        <p className='mb-6 text-sm text-gray-500 dark:text-gray-400'>{description}</p>
+
+        {failed && (
+            <div role='alert' className='mb-5 flex gap-3 rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 p-4'>
+                <div className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-500'>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01" /></svg>
+                </div>
+                <div className='min-w-0 text-sm'>
+                    <p className='mb-1 font-semibold text-red-700 dark:text-red-300'>Your enquiry wasn&apos;t sent</p>
+                    <p className='text-red-700/90 dark:text-red-300/90'>{state.message}</p>
+                    <a href={`mailto:${CONTACT_EMAIL}`} className='mt-2 inline-block break-all font-semibold text-red-700 dark:text-red-300 underline underline-offset-2'>{CONTACT_EMAIL}</a>
+                </div>
+            </div>
+        )}
+
         <form action={formAction} noValidate className='space-y-4'>
             <input type='hidden' name='sourcePage' value={pathname ?? ''} />
             <input type='hidden' name='startedAt' value={startedAt} />
@@ -70,12 +95,13 @@ function EnquiryFields({ topic, startedAt, onDone, submitLabel }) {
                 <textarea id='enquiry-message' name='message' rows={4} defaultValue={values.message} placeholder='A few lines about what you need' className={inputClass} {...errorProps('message')} />
             </Field>
 
-            {state?.message && <p role='alert' className='text-sm font-medium text-red-500'>{state.message}</p>}
+            {state?.message && !failed && <p role='alert' className='text-sm font-medium text-red-500'>{state.message}</p>}
             <button type='submit' disabled={pending} className='w-full rounded-lg bg-sky-500 px-6 py-3.5 text-sm font-semibold text-white hover:bg-sky-600 disabled:cursor-wait disabled:opacity-60'>
-                {pending ? 'Sending…' : submitLabel}
+                {pending ? 'Sending…' : failed ? 'Try again' : submitLabel}
             </button>
             <p className='text-center text-xs text-gray-500 dark:text-gray-400'>Your details are only used to reply to your enquiry.</p>
         </form>
+        </>
     );
 }
 
@@ -134,9 +160,12 @@ export function EnquiryButton({
                     <button type='button' onClick={close} aria-label='Close' className='absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-800 dark:hover:text-gray-200'>
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                     </button>
-                    <h2 id={`enquiry-title-${topic || 'general'}`} className='mb-1 pr-10 text-2xl font-bold text-gray-800 dark:text-gray-200'>{title}</h2>
-                    <p className='mb-6 text-sm text-gray-500 dark:text-gray-400'>{description}</p>
-                    {session > 0 && <EnquiryFields key={session} topic={topic} startedAt={startedAt} onDone={close} submitLabel={submitLabel} />}
+                    {session > 0 && (
+                        <EnquiryFields
+                            key={session} topic={topic} startedAt={startedAt} onDone={close} submitLabel={submitLabel}
+                            title={title} description={description} titleId={`enquiry-title-${topic || 'general'}`}
+                        />
+                    )}
                 </div>
             </dialog>
         </>
