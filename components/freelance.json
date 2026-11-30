@@ -94,7 +94,7 @@
         },
         {
             "question": "What technology do you use?",
-            "answer": "For websites I mostly use Next.js and Tailwind CSS. For web apps and SaaS I use React, Node.js, PostgreSQL or MySQL, and AWS, and for mobile apps React Native. I choose the simplest setup that solves the problem well."
+            "answer": "For websites I mostly use Next.js and Tailwind CSS. For web apps and SaaS I use React, Node.js, MongoDB, PostgreSQL or MySQL, and AWS, and for mobile apps React Native. I choose the simplest setup that solves the problem well."
         },
         {
             "question": "How do I get started?",

@@ -17,12 +17,12 @@
             "Developed LLM-powered clinical workflows: document data extraction and summarization, voice-recording transcription and summaries, and AI-assisted prescription writing",
             "Built end-to-end product modules: appointment booking, patient management, billing, cloud document management, internal team chat, business analytics dashboards, forms and team management",
             "Integrated Meta WhatsApp Business API, Razorpay and PhonePe for patient communication, automated notifications and online payments",
-            "Owned about half of backend development (Node.js, Express.js, MySQL), including REST API design, database schema design and third-party integrations",
+            "Owned about half of backend development (Node.js, Express.js, MongoDB, MySQL), including REST API design, database schema design and third-party integrations; designed the MongoDB data models that store all clinical records and messaging data",
             "Set up and managed AWS infrastructure end to end (EC2, S3, SQS, Redis), covering provisioning, deployment, configuration and CI/CD",
             "Led a team of 6 developers through task planning, code reviews, mentoring and technical decisions; defined coding standards and system design patterns adopted across the team",
             "Used AI coding tools (Claude, ChatGPT, GitHub Copilot) daily for code generation, refactoring, debugging and code review to speed up feature delivery"
         ],
-        "jobSkills": "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, Redux, MySQL, AWS, EC2, S3, SQS, Redis, LLM APIs, Prompt Engineering, Meta WhatsApp Business API, PhonePe, Razorpay, Ant Design, Tailwind CSS, Claude, ChatGPT, GitHub Copilot"
+        "jobSkills": "JavaScript, TypeScript, React, Next.js, Node.js, Express.js, Redux, MongoDB, MySQL, AWS, EC2, S3, SQS, Redis, LLM APIs, Prompt Engineering, Meta WhatsApp Business API, PhonePe, Razorpay, Ant Design, Tailwind CSS, Claude, ChatGPT, GitHub Copilot"
     },
     {
         "key": "bookanartist",
