@@ -9,7 +9,8 @@ const MIN_FILL_SECONDS = 3;
  * Handles the public enquiry form (used with React's useActionState): checks it, then sends it to Enquiro,
  * where enquiries are managed (nothing is stored on this site). Enquiro keeps one lead per person when the same
  * person sends again within a short time, and limits how often the key may be used.
- * Returns { ok: true } on success, or { ok: false, errors, message, values } to show in the form.
+ * Returns { ok: true, name } on success, or { ok: false, errors | failed, message, values } to show in the form
+ * (`errors` = fields to fix; `failed` = the enquiry could not be sent).
  */
 export async function submitEnquiry(_previousState, formData) {
     const values = Object.fromEntries(
@@ -41,9 +42,9 @@ export async function submitEnquiry(_previousState, formData) {
         utm: { source: 'portfolio', ...(enquiry.sourcePage && { page: enquiry.sourcePage }) },
     });
     if (!sent.ok) {
-        if (sent.status === 429) return { ok: false, message: 'You have sent several enquiries in the last few minutes. Please wait a little, or email me directly.', values };
-        return { ok: false, message: 'Sorry, something went wrong on my side. Please email me at vnikhil3101@gmail.com.', values };
+        if (sent.status === 429) return { ok: false, failed: true, message: 'You have sent several enquiries in the last few minutes. Please wait a little and try again, or email me directly.', values };
+        return { ok: false, failed: true, message: 'Something went wrong on my side. Please try again in a moment, or email me directly.', values };
     }
     await sendEnquiryAlert(enquiry);   // optional email copy; never blocks the enquiry
-    return { ok: true };
+    return { ok: true, name: enquiry.name };
 }
