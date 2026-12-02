@@ -65,7 +65,7 @@ Be careful if:
 ## How can you reduce the cost?
 
 - **Start with the smallest version that solves the problem**, then add features once people are using it.
-- **Use a ready product when one fits.** For example, I offer [Enquiro](/projects/enquiro) for enquiry management and [Coworkspace](/projects/coworkspace) for coworking businesses, which cost less than building the same thing from scratch.
+- **Use a ready product when one fits.** For example, I offer [Enquilo](/projects/enquilo) for enquiry management and [Coworkspace](/projects/coworkspace) for coworking businesses, which cost less than building the same thing from scratch.
 - **Have your content ready** before development starts.
 - **Make decisions quickly.** Waiting time stretches every project.
 

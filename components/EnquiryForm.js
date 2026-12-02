@@ -8,7 +8,7 @@ import { submitEnquiry } from '@/app/actions/enquiry';
 // Enquiry form in a modal dialog: name and mobile required, email and message optional.
 //
 //   <EnquiryButton label='Start a project' />
-//   <EnquiryButton label='Request a live demo' topic='Enquiro demo' autoOpenHash />
+//   <EnquiryButton label='Request a live demo' topic='Enquilo demo' autoOpenHash />
 //
 // `topic` is saved with the enquiry (not shown as a field). With `autoOpenHash`,
 // a link ending in #enquire opens this button's dialog when the page loads.

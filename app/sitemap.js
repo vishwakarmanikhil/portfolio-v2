@@ -21,7 +21,7 @@ export default function sitemap() {
     return [
         page('/', { priority: 1, images: [DEFAULT_OG_IMAGE] }),
         page('/freelance', { priority: 0.9, images: [absoluteUrl('/freelance/opengraph-image')] }),
-        page('/projects/enquiro', { priority: 0.8, images: [absoluteUrl('/projects/enquiro/opengraph-image')] }),
+        page('/projects/enquilo', { priority: 0.8, images: [absoluteUrl('/projects/enquilo/opengraph-image')] }),
         page('/projects/coworkspace', { priority: 0.8, images: [absoluteUrl(coworkspace.image)] }),
         page('/blog', { priority: 0.8, changeFrequency: 'weekly', lastModified: latestPost, images: [absoluteUrl('/blog/opengraph-image')] }),
         ...posts.map(post => page(`/blog/${post.slug}`, {

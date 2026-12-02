@@ -1,13 +1,13 @@
 'use server';
 
 import { enquirySchema, sendEnquiryAlert } from '@/lib/enquiries';
-import { sendToEnquiro } from '@/lib/enquiro';
+import { sendToEnquilo } from '@/lib/enquilo';
 
 const MIN_FILL_SECONDS = 3;
 
 /**
- * Handles the public enquiry form (used with React's useActionState): checks it, then sends it to Enquiro,
- * where enquiries are managed (nothing is stored on this site). Enquiro keeps one lead per person when the same
+ * Handles the public enquiry form (used with React's useActionState): checks it, then sends it to Enquilo,
+ * where enquiries are managed (nothing is stored on this site). Enquilo keeps one lead per person when the same
  * person sends again within a short time, and limits how often the key may be used.
  * Returns { ok: true, name } on success, or { ok: false, errors | failed, message, values } to show in the form
  * (`errors` = fields to fix; `failed` = the enquiry could not be sent).
@@ -34,7 +34,7 @@ export async function submitEnquiry(_previousState, formData) {
     }
 
     const enquiry = parsed.data;
-    const sent = await sendToEnquiro({
+    const sent = await sendToEnquilo({
         name: enquiry.name,
         phone: enquiry.phone,
         ...(enquiry.email && { email: enquiry.email }),

@@ -3,7 +3,7 @@ import projectsList from '@/components/projectsList.json';
 import faqList from '@/components/homePageSections/faq.json';
 import freelance from '@/components/freelance.json';
 import coworkspace from '@/components/projects/coworkspace.json';
-import enquiro from '@/components/projects/enquiro.json';
+import enquilo from '@/components/projects/enquilo.json';
 import { getAllPosts } from '@/lib/blog';
 
 export const dynamic = 'force-static';
@@ -51,7 +51,7 @@ function buildMarkdown() {
     for (const s of freelance.services) lines.push(`- **${s.title}**: ${s.description}`);
     lines.push('');
 
-    for (const product of [enquiro, coworkspace]) {
+    for (const product of [enquilo, coworkspace]) {
         lines.push(`## ${product.name} (product)`, '', `${product.summary} ${product.codeNote} Details: ${SITE_URL}/projects/${product.slug}`, '');
         for (const part of product.parts) lines.push(`- **${part.title}**: ${part.features.join('; ')}`);
         if (product.usedBy?.length) lines.push(`- **Used by**: ${product.usedBy.map(c => c.name).join(', ')}`);

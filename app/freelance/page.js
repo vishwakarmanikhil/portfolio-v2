@@ -32,8 +32,8 @@ export const metadata = pageMetadata({
 
 const products = [
     {
-        slug: 'enquiro',
-        name: 'Enquiro',
+        slug: 'enquilo',
+        name: 'Enquilo',
         tagline: 'For real estate and sales teams',
         blurb: 'All your website enquiries in one admin panel: filters, Excel export, allocation to employees, comments and status updates. Used by all my real estate clients.',
     },

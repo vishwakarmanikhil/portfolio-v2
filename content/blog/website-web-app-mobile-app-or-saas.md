@@ -33,7 +33,7 @@ You need a web app when people need to **log in and get something done**, and th
 
 Examples:
 
-- **[Enquiro](/projects/enquiro)**, my enquiry management system: admins allocate leads, employees comment and update status, and managers export reports.
+- **[Enquilo](/projects/enquilo)**, my enquiry management system: admins allocate leads, employees comment and update status, and managers export reports.
 - **[Coworkspace](/projects/coworkspace)**: clients log in to book meeting rooms, and the admin team manages clients and emails invoices.
 - Booking systems, dashboards, admin panels and internal tools that replace spreadsheets.
 

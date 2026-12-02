@@ -9,11 +9,13 @@ const nextConfig = {
             },
         ],
     },
-    // Enquiries are managed in Enquiro now; the old admin panel's links go there.
+    // Enquiries are managed in Enquilo now; the old admin panel's links go there.
     async redirects() {
         return [
             { source: '/admin', destination: 'https://app.enquilo.com/login.php', permanent: false },
             { source: '/admin/:path*', destination: 'https://app.enquilo.com/login.php', permanent: false },
+            // The product was renamed from Enquiro to Enquilo.
+            { source: '/projects/enquiro', destination: '/projects/enquilo', permanent: true },
         ];
     },
 }

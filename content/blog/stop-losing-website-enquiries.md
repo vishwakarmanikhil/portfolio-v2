@@ -34,7 +34,7 @@ You can do this in a shared spreadsheet when you are very small. Once you have m
 
 ## What should an enquiry management system include?
 
-These are the features that matter most. I built them into [Enquiro](/projects/enquiro), the enquiry management system every one of my real estate clients uses:
+These are the features that matter most. I built them into [Enquilo](/projects/enquilo), the enquiry management system every one of my real estate clients uses:
 
 - **All enquiries in one admin panel**, collected automatically from your website.
 - **Filters** to find the enquiries you need, and **Excel export** of exactly that list.
@@ -67,4 +67,4 @@ Either way, choose something your team will actually use every day. A simple sys
 - [ ] You can filter and export enquiries any time
 - [ ] New enquiries trigger an instant alert
 
-If you'd like to see how this works in practice, [request a demo of Enquiro](/projects/enquiro#enquire), or [tell me about your project](/freelance#enquire) if you need something built for your own process.
+If you'd like to see how this works in practice, [request a demo of Enquilo](/projects/enquilo#enquire), or [tell me about your project](/freelance#enquire) if you need something built for your own process.

@@ -29,7 +29,7 @@ draft: true            # optional: drafts show in `npm run dev` but are not publ
 - Use `##` for sections and `###` for sub-sections. Every `##` heading appears in the "On this page" list.
 - Make headings the questions people search for, e.g. "Why can't ChatGPT read my website?"
 - Code blocks get syntax highlighting: put the language after the opening backticks, e.g. ```` ```js ````.
-- Link to your own pages where it helps: `/freelance`, `/projects/enquiro`, other posts.
+- Link to your own pages where it helps: `/freelance`, `/projects/enquilo`, other posts.
 - Set `updated` when you make a meaningful change; search engines and AI tools use it to judge freshness.
 
 ## Publishing

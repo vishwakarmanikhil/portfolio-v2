@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 
-// Illustration of Enquiro's two main screens, drawn with sample data.
+// Illustration of Enquilo's two main screens, drawn with sample data.
 // It is labelled as an illustration on the page; replace with real
 // screenshots when available.
 
@@ -41,12 +41,12 @@ const Frame = ({ label, children }) => (
     </div>
 );
 
-const EnquiroPreview = () => (
+const EnquiloPreview = () => (
     <figure className={classNames('mb-10')} data-aos='zoom-in'>
         <div className={classNames('grid grid-cols-1 lg:grid-cols-5 gap-5')} aria-hidden="true">
             {/* Admin view: all enquiries, filters, export */}
             <div className={classNames('lg:col-span-3')}>
-                <Frame label='Enquiro · All enquiries (admin)'>
+                <Frame label='Enquilo · All enquiries (admin)'>
                     <div className={classNames('p-4')}>
                         <div className={classNames('mb-3 flex flex-wrap items-center justify-between gap-2')}>
                             <p className={classNames('text-sm font-bold text-gray-800 dark:text-gray-200')}>All enquiries <span className='font-medium text-gray-400'>· 128</span></p>
@@ -90,7 +90,7 @@ const EnquiroPreview = () => (
 
             {/* Employee view: one allocated enquiry with comments and status */}
             <div className={classNames('lg:col-span-2')}>
-                <Frame label='Enquiro · My enquiries (employee)'>
+                <Frame label='Enquilo · My enquiries (employee)'>
                     <div className={classNames('p-4')}>
                         <div className={classNames('mb-3 flex items-start justify-between gap-3')}>
                             <div>
@@ -127,4 +127,4 @@ const EnquiroPreview = () => (
     </figure>
 );
 
-export default EnquiroPreview;
+export default EnquiloPreview;

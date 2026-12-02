@@ -45,7 +45,7 @@ The enquiry form is where leads are won or lost. What works:
 
 This is where many real estate businesses lose money. Enquiries arrive in an email inbox or a WhatsApp group, nobody is sure who called back, and some leads are never contacted at all.
 
-Every real estate client I work with now uses [Enquiro](/projects/enquiro), the enquiry management system I built for this problem:
+Every real estate client I work with now uses [Enquilo](/projects/enquilo), the enquiry management system I built for this problem:
 
 - Every website enquiry lands in **one admin panel**.
 - The admin **allocates enquiries** to sales employees.

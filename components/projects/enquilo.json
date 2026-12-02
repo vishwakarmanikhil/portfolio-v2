@@ -1,15 +1,15 @@
 {
-    "slug": "enquiro",
-    "name": "Enquiro",
-    "title": "Enquiro: enquiry management for businesses that get leads online",
-    "metaTitle": "Enquiro – Lead Management Software for Real Estate",
+    "slug": "enquilo",
+    "name": "Enquilo",
+    "title": "Enquilo: enquiry management for businesses that get leads online",
+    "metaTitle": "Enquilo – Lead Management Software for Real Estate",
     "badge": "Product · In use by real estate firms",
-    "summary": "Enquiro collects every enquiry from your website into one admin panel. Admins see and export all enquiries, allocate them to employees, and each employee works only on the enquiries allocated to them, adding comments and updating the status as the lead moves forward.",
-    "metaDescription": "Enquiro is lead management software: every website enquiry in one place, Excel export, allocation to employees and status updates. Used by real estate firms.",
-    "websiteUrl": "",
+    "summary": "Enquilo collects every enquiry from your website into one admin panel. Admins see and export all enquiries, allocate them to employees, and each employee works only on the enquiries allocated to them, adding comments and updating the status as the lead moves forward.",
+    "metaDescription": "Enquilo is lead management software: every website enquiry in one place, Excel export, allocation to employees and status updates. Used by real estate firms.",
+    "websiteUrl": "https://enquilo.com/",
     "image": "",
     "codeNote": "The source code is private. I give a complete live demo of the admin and employee views on request.",
-    "usedByIntro": "Every real estate client I have built a website for runs its enquiries on Enquiro.",
+    "usedByIntro": "Every real estate client I have built a website for runs its enquiries on Enquilo.",
     "usedBy": [
         {
             "name": "Infinity Realty",
@@ -71,7 +71,7 @@
             ]
         }
     ],
-    "audienceIntro": "Enquiro is built for businesses whose sales team handles enquiries from the internet and needs to know who is following up on each one.",
+    "audienceIntro": "Enquilo is built for businesses whose sales team handles enquiries from the internet and needs to know who is following up on each one.",
     "audience": [
         "Real estate developers and brokers selling plots, flats and projects",
         "Service businesses that get enquiries through website forms",
@@ -102,11 +102,11 @@
     "demoCta": "Email me and I will set up a live demo of the admin and employee views.",
     "faq": [
         {
-            "question": "What is Enquiro?",
-            "answer": "Enquiro is an enquiry and lead management system. It collects enquiries from your website into one admin panel, lets admins filter and export them to Excel, and lets you allocate each enquiry to an employee who adds comments and updates its status."
+            "question": "What is Enquilo?",
+            "answer": "Enquilo is an enquiry and lead management system. It collects enquiries from your website into one admin panel, lets admins filter and export them to Excel, and lets you allocate each enquiry to an employee who adds comments and updates its status."
         },
         {
-            "question": "Who uses Enquiro?",
+            "question": "Who uses Enquilo?",
             "answer": "All my real estate clients use it, including Infinity Realty, LandCity Properties, Prime Properties JD, Space Realtors and Kshemrealty."
         },
         {
@@ -129,6 +129,6 @@
         "Real estate lead management",
         "Sales lead tracking",
         "Export leads to Excel",
-        "Enquiro"
+        "Enquilo"
     ]
 }
